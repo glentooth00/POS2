@@ -6,3 +6,12 @@ body {
     font-family: 'Roboto', Arial, sans-serif;
 }
 
+/* Hide scrollbar while keeping scrolling enabled */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
