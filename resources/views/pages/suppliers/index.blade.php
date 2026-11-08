@@ -2,6 +2,8 @@
 @extends('layouts.admin')
 
 @section('title', 'Suppliers')
+@section('page_title', 'Suppliers')
+@section('page_description', 'Manage supplier information and contact details')
 
 @section('content')
 

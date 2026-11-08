@@ -2,6 +2,8 @@
 @extends('layouts.admin')
 
 @section('title', 'Categories')
+@section('page_title', 'Categories')
+@section('page_description', 'Organize and manage your product categories')
 
 @section('content')
 

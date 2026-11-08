@@ -1,6 +1,11 @@
 
 @extends('layouts.admin')
 
+
+@section('title', 'Products')
+@section('page_title', 'Products')
+@section('page_description', 'Manage your products and product information')
+
 @section('content')
 
     <div

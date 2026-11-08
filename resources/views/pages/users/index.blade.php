@@ -2,6 +2,8 @@
 @extends('layouts.admin')
 
 @section('title', 'System Users')
+@section('page_title', 'System Users')
+@section('page_description', 'Manage system accounts and page access permissions')
 
 @section('content')
 

@@ -2,6 +2,8 @@
 @extends('layouts.admin')
 
 @section('title', 'Stock Inventory')
+@section('page_title', 'Stock Inventory')
+@section('page_description', 'Monitor product quantities and critical stock levels')
 
 @section('content')
 
