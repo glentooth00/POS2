@@ -3,8 +3,27 @@
 
 @section('content')
 
-<div class="min-h-screen min-w-0 bg-[#f8f9fa] px-5 py-8 sm:px-8 lg:px-10"
-     x-data="{ showModal: @json($errors->any()) }">
+    <div
+        class="min-h-screen min-w-0 w-full bg-[#f8f9fa] px-5 py-8 sm:px-8 lg:px-10"
+        x-data="{
+            showModal: @json($errors->any()),
+            showEditModal: false,
+            editProduct: {
+                id: '',
+                name: '',
+                description: '',
+                price: '',
+                unit: 'pcs',
+                category_id: '',
+                photoUrl: null
+            }
+        }"
+        x-init="
+            @if(session('success'))
+                $nextTick(() => window.toast.success(@js(session('success'))))
+            @endif
+        "
+    >
 
     {{-- Page Header --}}
     <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -29,14 +48,14 @@
     </div>
 
     {{-- Success Message --}}
-    @if (session('success'))
+    {{-- @if (session('success'))
         <div class="mb-6 flex items-center gap-3 rounded-xl border border-[#ceead6] bg-[#e6f4ea] px-4 py-3 text-sm text-[#137333]">
             <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
             </svg>
             {{ session('success') }}
         </div>
-    @endif
+    @endif --}}
 
     {{-- Product Table --}}
     <div class="min-w-0 overflow-hidden rounded-2xl border border-[#dadce0] bg-white shadow-sm">
@@ -107,23 +126,59 @@
                                 {{ $product->unit }}
                             </td>
 
-                            <td class="px-6 py-4 text-right">
-                                <form
-                                    action="{{ route('products.destroy', $product) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Are you sure you want to delete this product?')">
-                                    @csrf
-                                    @method('DELETE')
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-end gap-2">
 
+                                    {{-- Edit Button --}}
                                     <button
-                                        type="submit"
-                                        class="rounded-lg p-2 text-[#80868b] transition hover:bg-[#fce8e6] hover:text-[#d93025]"
-                                        title="Delete product">
-                                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/>
+                                        type="button"
+                                        @click="
+                                            editProduct = @js([
+                                                'id' => $product->id,
+                                                'name' => $product->name,
+                                                'description' => $product->description,
+                                                'price' => $product->price,
+                                                'unit' => $product->unit,
+                                                'category_id' => $product->category_id,
+                                                'photoUrl' => $product->photo ? asset('storage/' . $product->photo) : null,
+                                            ]);
+                                            showEditModal = true;
+                                        "
+                                        class="rounded-lg p-2 text-[#80868b] transition hover:bg-[#e8f0fe] hover:text-[#1a73e8]"
+                                        title="Edit product">
+
+                                        <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24"
+                                            stroke="currentColor" stroke-width="1.8">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="m16.862 4.487 2.651 2.651M8 16l8.862-8.862a1.875 1.875 0 0 1 2.652 2.652L10.65 18.65 7 19l1-3Z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/>
                                         </svg>
                                     </button>
-                                </form>
+
+                                    {{-- Delete Button --}}
+                                    <form
+                                        action="{{ route('products.destroy', $product) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button
+                                            type="submit"
+                                            class="rounded-lg p-2 text-[#80868b] transition hover:bg-[#fce8e6] hover:text-[#d93025]"
+                                            title="Delete product">
+
+                                            <svg class="h-[18px] w-[18px]" fill="none" viewBox="0 0 24 24"
+                                                stroke="currentColor" stroke-width="1.8">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/>
+                                            </svg>
+                                        </button>
+                                    </form>
+
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -355,7 +410,219 @@
                 </div>
             </form>
         </div>
+
     </div>
+
+    
+{{-- Edit Product Modal --}}
+<div
+    x-show="showEditModal"
+    x-cloak
+    class="fixed inset-0 z-[110] flex items-center justify-center bg-black/40 px-4 py-4"
+    @keydown.escape.window="showEditModal = false"
+    @click.self="showEditModal = false"
+    style="display: none;"
+>
+    <div
+        x-show="showEditModal"
+        x-transition
+        class="flex max-h-[80vh] w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+    >
+
+        {{-- Modal Header --}}
+        <div class="flex shrink-0 items-center justify-between border-b border-[#e8eaed] px-5 py-3.5">
+            <div>
+                <h2 class="text-base font-semibold text-[#202124]">
+                    Edit Product
+                </h2>
+                <p class="mt-0.5 text-xs text-[#80868b]">
+                    Update the product information below.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                @click="showEditModal = false"
+                class="rounded-full p-2 text-[#80868b] transition hover:bg-[#f1f3f4] hover:text-[#202124]"
+            >
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="m6 6 12 12M18 6 6 18"/>
+                </svg>
+            </button>
+        </div>
+
+        {{-- Edit Form --}}
+        <form
+            :action="'{{ url('/products') }}/' + editProduct.id"
+            method="POST"
+            enctype="multipart/form-data"
+            class="flex min-h-0 flex-1 flex-col"
+        >
+            @csrf
+            @method('PUT')
+
+            {{-- Scrollable Form Content --}}
+            <div class="min-h-0 flex-1 space-y-3.5 overflow-y-auto px-5 py-4">
+
+                {{-- Product Photo --}}
+                <div>
+                    <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                        Product Photo
+                    </label>
+
+                    <div class="flex items-center gap-3">
+                        <template x-if="editProduct.photoUrl">
+                            <img
+                                :src="editProduct.photoUrl"
+                                alt="Product photo"
+                                class="h-14 w-14 shrink-0 rounded-xl border border-[#e8eaed] object-cover"
+                            >
+                        </template>
+
+                        <template x-if="!editProduct.photoUrl">
+                            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#f1f3f4] text-[#80868b]">
+                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m21 15-5-5L5 21"/>
+                                </svg>
+                            </div>
+                        </template>
+
+                        <div class="min-w-0">
+                            <input
+                                type="file"
+                                name="photo"
+                                accept="image/png,image/jpeg,image/webp"
+                                class="block w-full text-xs text-[#5f6368] file:mr-2 file:rounded-lg file:border-0 file:bg-[#e8f0fe] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-[#1967d2] hover:file:bg-[#d2e3fc]"
+                            >
+                            <p class="mt-1 text-[11px] text-[#80868b]">
+                                Optional. Leave empty to keep the current photo. Max 2MB.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Product Name --}}
+                <div>
+                    <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                        Product Name <span class="text-red-500">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        x-model="editProduct.name"
+                        required
+                        class="w-full rounded-lg border border-[#dadce0] px-3 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/10"
+                    >
+                </div>
+
+                {{-- Description --}}
+                <div>
+                    <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        x-model="editProduct.description"
+                        rows="2"
+                        class="w-full resize-none rounded-lg border border-[#dadce0] px-3 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/10"
+                    ></textarea>
+                </div>
+
+                {{-- Price and Unit --}}
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                            Price (₱) <span class="text-red-500">*</span>
+                        </label>
+
+                        <input
+                            type="number"
+                            name="price"
+                            x-model="editProduct.price"
+                            min="0"
+                            step="0.01"
+                            required
+                            class="w-full rounded-lg border border-[#dadce0] px-3 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/10"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                            Unit <span class="text-red-500">*</span>
+                        </label>
+
+                        <select
+                            name="unit"
+                            x-model="editProduct.unit"
+                            required
+                            class="w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/10"
+                        >
+                            <option value="pcs">Pieces (pcs)</option>
+                            <option value="box">Box</option>
+                            <option value="set">Set</option>
+                            <option value="meter">Meter</option>
+                            <option value="feet">Feet</option>
+                            <option value="kilo">Kilo</option>
+                            <option value="pairs">Pairs</option>
+                        </select>
+                    </div>
+                </div>
+
+                {{-- Category --}}
+                <div>
+                    <label class="mb-1.5 block text-xs font-semibold text-[#3c4043]">
+                        Category <span class="text-red-500">*</span>
+                    </label>
+
+                    <select
+                        name="category_id"
+                        x-model="editProduct.category_id"
+                        required
+                        class="w-full rounded-lg border border-[#dadce0] bg-white px-3 py-2.5 text-sm text-[#202124] outline-none transition focus:border-[#1a73e8] focus:ring-2 focus:ring-[#1a73e8]/10"
+                    >
+                        <option value="">Select a category</option>
+
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}">
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+
+            </div>
+
+            {{-- Fixed Modal Footer --}}
+            <div class="flex shrink-0 items-center justify-end gap-2 border-t border-[#e8eaed] bg-[#f8f9fa] px-5 py-3">
+
+                <button
+                    type="button"
+                    @click="showEditModal = false"
+                    class="rounded-lg border border-[#dadce0] bg-white px-4 py-2 text-xs font-semibold text-[#5f6368] transition hover:bg-[#f1f3f4]"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="rounded-lg bg-[#1a73e8] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#1765cc]"
+                >
+                    Update Product
+                </button>
+
+            </div>
+        </form>
+    </div>
+</div>
+
 
 </div>
 

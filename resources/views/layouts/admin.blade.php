@@ -9,47 +9,23 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-[#F8FAFD] antialiased">
+<body class="min-h-screen bg-[#f8f9fa]">
 
-    <div class="flex min-h-screen">
+    @include('components.admin.sidebar')
 
-        {{-- Sidebar --}}
-        <div class="hidden lg:block">
-            <x-admin.sidebar />
-        </div>
+<main class="ml-0 min-h-screen min-w-0 lg:ml-[240px]">
 
-        {{-- Main Content --}}
-        <div class="flex min-w-0 flex-1 flex-col">
+    {{-- Top Navigation --}}
+    <header class="sticky top-0 z-30 flex h-[73px] items-center justify-end border-b border-[#e8eaed] bg-white px-6">
+        {{-- Keep your existing topbar content here --}}
+    </header>
 
-            {{-- Top Header --}}
-            <header class="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-5 sm:px-8">
-                <div>
-                    <h2 class="text-lg font-semibold text-slate-800">
-                        @yield('page-heading', 'Dashboard')
-                    </h2>
-                    <p class="text-xs text-slate-500">
-                        Welcome to your POS2 workspace
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-3">
-                    <span class="hidden text-sm text-slate-500 sm:block">
-                        {{ now()->format('F d, Y') }}
-                    </span>
-
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700">
-                        {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
-                    </div>
-                </div>
-            </header>
-
-            {{-- Page Content --}}
-            <main class="flex-1 p-5 sm:p-8">
-                @yield('content')
-            </main>
-
-        </div>
+    {{-- Page Content --}}
+    <div class="min-w-0 w-full">
+        @yield('content')
     </div>
 
+</main>
+<x-ui.sonner position="bottom-right" />
 </body>
 </html>

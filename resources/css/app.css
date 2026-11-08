@@ -15,3 +15,25 @@ body {
 .scrollbar-hide::-webkit-scrollbar {
     display: none;
 }
+
+/* Compact Sonner Notifications */
+[data-sonner-toaster] {
+    width: 320px !important;
+    max-width: calc(100vw - 32px) !important;
+}
+
+[data-sonner-toast] {
+    width: 100% !important;
+    min-height: auto !important;
+    padding: 12px 14px !important;
+    border-radius: 12px !important;
+    font-size: 13px !important;
+}
+
+[data-sonner-toast] [data-title] {
+    font-size: 13px !important;
+}
+
+[data-sonner-toast] [data-description] {
+    font-size: 12px !important;
+}

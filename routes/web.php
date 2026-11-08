@@ -3,6 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\SupplierController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'create'])->name('login');
@@ -28,16 +32,56 @@ Route::middleware('auth')->group(function () {
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])
         ->name('products.destroy');
 
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+    ->name('products.update');
+
     // Other modules
-    Route::view('/inventory', 'pages.inventory.index')->name('inventory.index');
+    Route::get('/inventory', [InventoryController::class, 'index'])
+    ->name('inventory.index');
+
+    Route::get('/inventory/export/excel', [InventoryController::class, 'exportExcel'])
+    ->name('inventory.export.excel');
+
+    Route::get('/inventory/export/pdf', [InventoryController::class, 'exportPdf'])
+        ->name('inventory.export.pdf');
+
+    Route::get('/inventory/export/pdf', [InventoryController::class, 'exportPdf'])
+    ->name('inventory.export.pdf');
+
     Route::view('/stock-entries', 'pages.stock-entries.index')->name('stock-entries.index');
     Route::view('/purchase-returns', 'pages.purchase-returns.index')->name('purchase-returns.index');
     Route::view('/qa-stocks', 'pages.qa-stocks.index')->name('qa-stocks.index');
     Route::view('/daily-sales', 'pages.daily-sales.index')->name('daily-sales.index');
     Route::view('/sales-summary', 'pages.sales-summary.index')->name('sales-summary.index');
-    Route::view('/suppliers', 'pages.suppliers.index')->name('suppliers.index');
-    Route::view('/categories', 'pages.categories.index')->name('categories.index');
-    Route::view('/users', 'pages.users.index')->name('users.index');
+
+    Route::get('/suppliers', [SupplierController::class, 'index'])
+        ->name('suppliers.index');
+
+    Route::post('/suppliers', [SupplierController::class, 'store'])
+        ->name('suppliers.store');
+
+    Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])
+        ->name('suppliers.update');
+
+    Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])
+        ->name('suppliers.destroy');
+
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('categories.index');
+
+    Route::post('/categories', [CategoryController::class, 'store'])
+        ->name('categories.store');
+
+    Route::get('/users', [UserController::class, 'index'])
+    ->name('users.index');
+
+    Route::post('/users', [UserController::class, 'store'])
+        ->name('users.store');
+
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])
+        ->name('users.destroy');
+
+
     Route::view('/settings', 'pages.settings.index')->name('settings.index');
 
     // Logout

@@ -11,6 +11,7 @@
     "require": {
         "php": "^8.3",
         "anousss007/blatui": "*",
+        "barryvdh/laravel-dompdf": "*",
         "gehrisandro/tailwind-merge-laravel": "*",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
