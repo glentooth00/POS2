@@ -16,12 +16,64 @@
         'stock' => (float) $product->stock_quantity,
         'category' => $product->category->name ?? 'Uncategorized',
     ])->values()))"
-    x-init="
-        @if (session('success'))
-            $nextTick(() => window.toast.success(@js(session('success'))));
-        @endif
-    "
 >
+
+{{-- Successful Sale Dialog --}}
+@if (session('success') && session('receipt_no'))
+    <div
+        x-data="{ open: true }"
+        x-show="open"
+        x-cloak
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-gray-900/40 px-4 backdrop-blur-sm"
+        @keydown.escape.window="open = false"
+    >
+        <div
+            x-show="open"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95"
+            x-transition:enter-end="opacity-100 scale-100"
+            class="w-full max-w-sm rounded-2xl bg-white p-7 text-center shadow-2xl"
+            @click.outside="open = false"
+        >
+            {{-- Success Icon --}}
+            <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#eef6f0]">
+                <svg class="h-8 w-8 text-[#71977b]" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="m5 12 4 4L19 6"/>
+                </svg>
+            </div>
+
+            <h2 class="mt-5 text-lg font-semibold text-[#3c4043]">
+                Sale Completed!
+            </h2>
+
+            <p class="mt-2 text-sm leading-relaxed text-[#80868b]">
+                The transaction has been successfully processed and your inventory has been updated.
+            </p>
+
+            {{-- Receipt Number --}}
+            <div class="mt-5 rounded-xl border border-[#edf0f2] bg-[#f8f9fa] px-4 py-3">
+                <p class="text-[10px] font-medium uppercase tracking-wider text-[#9aa0a6]">
+                    Receipt Number
+                </p>
+                <p class="mt-1 text-sm font-semibold text-[#6686b8]">
+                    {{ session('receipt_no') }}
+                </p>
+            </div>
+
+            <button
+                type="button"
+                @click="open = false"
+                class="mt-6 h-11 w-full rounded-full bg-[#6686b8] text-sm font-semibold text-white transition hover:bg-[#5879ad]"
+            >
+                Continue to POS
+            </button>
+        </div>
+    </div>
+@endif
+
+
     {{-- Sale completed notification --}}
     @if (session('receipt_no'))
         <div class="mb-5 flex flex-col gap-2 rounded-xl border border-[#dcebe0] bg-[#f0f7f1] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">

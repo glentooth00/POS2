@@ -152,9 +152,9 @@ class SalesController extends Controller
         });
 
         return redirect()
-            ->route('sales.index')
-            ->with('success', 'Sale completed successfully!')
-            ->with('receipt_no', $sale->receipt_no);
+                ->route('pos.index')
+                ->with('success', 'Sale completed successfully!')
+                ->with('receipt_no', $sale->receipt_no);
     }
 
     private function generateReceiptNumber(): string
