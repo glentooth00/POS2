@@ -14,6 +14,7 @@ use App\Http\Controllers\SalesController;
 use App\Http\Controllers\SaleHistoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\SalesSummaryController;
+use App\Http\Controllers\QaStockController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'create'])->name('login');
@@ -130,6 +131,12 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/sales-summary/pdf', [SalesSummaryController::class, 'pdf'])
         ->name('sales-summary.pdf');
+
+    Route::get('/qa-stocks', [QaStockController::class, 'index'])
+        ->name('qa-stocks.index');
+
+    Route::post('/qa-stocks', [QaStockController::class, 'store'])
+        ->name('qa-stocks.store');
 
     // Settings
     Route::view('/settings', 'pages.settings.index')

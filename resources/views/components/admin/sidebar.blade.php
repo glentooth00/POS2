@@ -11,7 +11,6 @@
         // POS and Sales
         ['label' => 'POS', 'icon' => 'pos', 'route' => 'pos.index', 'active' => request()->routeIs('pos.*'), 'color' => 'blue'],
         ['label' => 'Sales', 'icon' => 'receipt', 'route' => 'sales.index', 'active' => request()->routeIs('sales.index'), 'color' => 'green'],
-
         ['label' => 'Sales Summary', 'icon' => 'chart', 'route' => 'sales-summary.index', 'active' => request()->routeIs('sales-summary.*'), 'color' => 'blue'],
         ['label' => 'Suppliers', 'icon' => 'truck', 'route' => 'suppliers.index', 'active' => request()->routeIs('suppliers.*'), 'color' => 'yellow'],
         ['label' => 'Categories', 'icon' => 'category', 'route' => 'categories.index', 'active' => request()->routeIs('categories.*'), 'color' => 'red'],
