@@ -13,6 +13,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SalesController;
 use App\Http\Controllers\SaleHistoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\SalesSummaryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'create'])->name('login');
@@ -122,6 +123,13 @@ Route::middleware('auth')->group(function () {
 
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])
         ->name('customers.destroy');
+
+
+    Route::get('/sales-summary', [SalesSummaryController::class, 'index'])
+        ->name('sales-summary.index');
+
+    Route::get('/sales-summary/pdf', [SalesSummaryController::class, 'pdf'])
+        ->name('sales-summary.pdf');
 
     // Settings
     Route::view('/settings', 'pages.settings.index')
