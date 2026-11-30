@@ -11,12 +11,14 @@
         ['label' => 'Sales Summary', 'icon' => 'chart', 'route' => 'sales-summary.index', 'active' => request()->routeIs('sales-summary.*'), 'color' => 'blue'],
         ['label' => 'Suppliers', 'icon' => 'truck', 'route' => 'suppliers.index', 'active' => request()->routeIs('suppliers.*'), 'color' => 'yellow'],
         ['label' => 'Categories', 'icon' => 'category', 'route' => 'categories.index', 'active' => request()->routeIs('categories.*'), 'color' => 'red'],
+        ['label' => 'POS', 'icon' => 'pos', 'route' => 'sales.index', 'active' => request()->routeIs('sales.*'), 'color' => 'blue'],
     ];
 
-    $managementItems = [
-        ['label' => 'System Users', 'icon' => 'users', 'route' => 'users.index', 'active' => request()->routeIs('users.*')],
-        ['label' => 'Settings', 'icon' => 'settings', 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
-    ];
+        $managementItems = [
+            ['label' => 'System Users', 'icon' => 'users', 'route' => 'users.index', 'active' => request()->routeIs('users.*')],
+            ['label' => 'Customers', 'icon' => 'customers', 'route' => 'customers.index', 'active' => request()->routeIs('customers.*')],
+            ['label' => 'Settings', 'icon' => 'settings', 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
+        ];
 
     $iconColors = [
         'blue' => 'text-[#7b9fd4]',
@@ -130,6 +132,12 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>
                                 </svg>
                                 @break
+                            @case('pos')
+                                <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h3m4 0h3M7 16h10"/>
+                                </svg>
+                                @break
 
                         @endswitch
                     </span>
@@ -158,13 +166,29 @@
                         : 'font-medium text-[#75808c] hover:bg-[#f2f5f8] hover:text-[#566372]' }}">
 
                     @if ($item['icon'] === 'users')
-                        <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#81ad91]' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-7.5a4 4 0 0 1 0 7.5m3 10v-2a4 4 0 0 0-3-3.87"/>
+                        {{-- System Users icon --}}
+                        <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#81ad91]' }}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-7.5a4 4 0 0 1 0 7.5m3 10v-2a4 4 0 0 0-3-3.87"/>
                         </svg>
+
+                    @elseif ($item['icon'] === 'customers')
+                        {{-- Customers icon --}}
+                        <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#7b9fd4]' }}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="9" cy="8" r="3.5"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 21v-2a6 6 0 0 1 12 0v2m3-13a3 3 0 0 1 0 6m3 7v-1a5 5 0 0 0-3-4.58"/>
+                        </svg>
+
                     @else
-                        <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#c5a85f]' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                        {{-- Settings icon --}}
+                        <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#c5a85f]' }}"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <circle cx="12" cy="12" r="3"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8Z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.8Z"/>
                         </svg>
                     @endif
 

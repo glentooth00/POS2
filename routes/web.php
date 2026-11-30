@@ -7,6 +7,9 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\StockEntryController;
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\SalesController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'create'])->name('login');
@@ -73,13 +76,37 @@ Route::middleware('auth')->group(function () {
         ->name('categories.store');
 
     Route::get('/users', [UserController::class, 'index'])
-    ->name('users.index');
+        ->name('users.index');
 
     Route::post('/users', [UserController::class, 'store'])
         ->name('users.store');
 
     Route::delete('/users/{user}', [UserController::class, 'destroy'])
         ->name('users.destroy');
+
+    Route::get('/stock-entries', [StockEntryController::class, 'index'])
+        ->name('stock-entries.index');
+
+    Route::post('/stock-entries', [StockEntryController::class, 'store'])
+        ->name('stock-entries.store');
+
+    Route::get('/customers', [CustomerController::class, 'index'])
+        ->name('customers.index');
+
+    Route::post('/customers', [CustomerController::class, 'store'])
+        ->name('customers.store');
+
+    Route::put('/customers/{customer}', [CustomerController::class, 'update'])
+        ->name('customers.update');
+
+    Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])
+        ->name('customers.destroy');
+
+    Route::get('/sales', [SalesController::class, 'index'])
+        ->name('sales.index');
+
+    Route::post('/sales', [SalesController::class, 'store'])
+        ->name('sales.store');
 
 
     Route::view('/settings', 'pages.settings.index')->name('settings.index');

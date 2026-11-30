@@ -37,3 +37,6 @@ body {
 [data-sonner-toast] [data-description] {
     font-size: 12px !important;
 }
+[x-cloak] {
+    display: none !important;
+}
