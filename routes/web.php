@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -10,6 +11,7 @@ use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StockEntryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\SalesController;
+use App\Http\Controllers\SaleHistoryController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/', [LoginController::class, 'create'])->name('login');
@@ -21,6 +23,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
+    // Dashboard
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
@@ -32,31 +35,53 @@ Route::middleware('auth')->group(function () {
     Route::post('/products', [ProductController::class, 'store'])
         ->name('products.store');
 
+    Route::put('/products/{product}', [ProductController::class, 'update'])
+        ->name('products.update');
+
     Route::delete('/products/{product}', [ProductController::class, 'destroy'])
         ->name('products.destroy');
 
-    Route::put('/products/{product}', [ProductController::class, 'update'])
-    ->name('products.update');
-
-    // Other modules
+    // Stock Inventory
     Route::get('/inventory', [InventoryController::class, 'index'])
-    ->name('inventory.index');
+        ->name('inventory.index');
 
     Route::get('/inventory/export/excel', [InventoryController::class, 'exportExcel'])
-    ->name('inventory.export.excel');
+        ->name('inventory.export.excel');
 
     Route::get('/inventory/export/pdf', [InventoryController::class, 'exportPdf'])
         ->name('inventory.export.pdf');
 
-    Route::get('/inventory/export/pdf', [InventoryController::class, 'exportPdf'])
-    ->name('inventory.export.pdf');
+    // Stock Entries
+    Route::get('/stock-entries', [StockEntryController::class, 'index'])
+        ->name('stock-entries.index');
 
-    Route::view('/stock-entries', 'pages.stock-entries.index')->name('stock-entries.index');
-    Route::view('/purchase-returns', 'pages.purchase-returns.index')->name('purchase-returns.index');
-    Route::view('/qa-stocks', 'pages.qa-stocks.index')->name('qa-stocks.index');
-    Route::view('/daily-sales', 'pages.daily-sales.index')->name('daily-sales.index');
-    Route::view('/sales-summary', 'pages.sales-summary.index')->name('sales-summary.index');
+    Route::post('/stock-entries', [StockEntryController::class, 'store'])
+        ->name('stock-entries.store');
 
+    // Purchase Returns
+    Route::view('/purchase-returns', 'pages.purchase-returns.index')
+        ->name('purchase-returns.index');
+
+    // QA Stocks
+    Route::view('/qa-stocks', 'pages.qa-stocks.index')
+        ->name('qa-stocks.index');
+
+    // POS Checkout
+    Route::get('/pos', [SalesController::class, 'index'])
+        ->name('pos.index');
+
+    Route::post('/sales', [SalesController::class, 'store'])
+        ->name('sales.store');
+
+    // Sales History
+    Route::get('/sales', [SaleHistoryController::class, 'index'])
+        ->name('sales.index');
+
+    // Sales Summary
+    Route::view('/sales-summary', 'pages.sales-summary.index')
+        ->name('sales-summary.index');
+
+    // Suppliers
     Route::get('/suppliers', [SupplierController::class, 'index'])
         ->name('suppliers.index');
 
@@ -69,12 +94,14 @@ Route::middleware('auth')->group(function () {
     Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])
         ->name('suppliers.destroy');
 
+    // Categories
     Route::get('/categories', [CategoryController::class, 'index'])
         ->name('categories.index');
 
     Route::post('/categories', [CategoryController::class, 'store'])
         ->name('categories.store');
 
+    // System Users
     Route::get('/users', [UserController::class, 'index'])
         ->name('users.index');
 
@@ -84,12 +111,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/users/{user}', [UserController::class, 'destroy'])
         ->name('users.destroy');
 
-    Route::get('/stock-entries', [StockEntryController::class, 'index'])
-        ->name('stock-entries.index');
-
-    Route::post('/stock-entries', [StockEntryController::class, 'store'])
-        ->name('stock-entries.store');
-
+    // Customers
     Route::get('/customers', [CustomerController::class, 'index'])
         ->name('customers.index');
 
@@ -102,15 +124,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/customers/{customer}', [CustomerController::class, 'destroy'])
         ->name('customers.destroy');
 
-    Route::get('/sales', [SalesController::class, 'index'])
-        ->name('sales.index');
-
-    Route::post('/sales', [SalesController::class, 'store'])
-        ->name('sales.store');
-
-
-    Route::view('/settings', 'pages.settings.index')->name('settings.index');
+    // Settings
+    Route::view('/settings', 'pages.settings.index')
+        ->name('settings.index');
 
     // Logout
-    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+    Route::post('/logout', [LoginController::class, 'destroy'])
+        ->name('logout');
 });

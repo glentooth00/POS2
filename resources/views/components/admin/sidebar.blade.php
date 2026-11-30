@@ -7,18 +7,21 @@
         ['label' => 'New Stock Entries', 'icon' => 'stock', 'route' => 'stock-entries.index', 'active' => request()->routeIs('stock-entries.*'), 'color' => 'blue'],
         ['label' => 'Purchase Returns', 'icon' => 'returns', 'route' => 'purchase-returns.index', 'active' => request()->routeIs('purchase-returns.*'), 'color' => 'red'],
         ['label' => 'QA Stocks', 'icon' => 'grid', 'route' => 'qa-stocks.index', 'active' => request()->routeIs('qa-stocks.*'), 'color' => 'yellow'],
-        ['label' => 'Daily Sales', 'icon' => 'receipt', 'route' => 'daily-sales.index', 'active' => request()->routeIs('daily-sales.*'), 'color' => 'green'],
+
+        // POS and Sales
+        ['label' => 'POS', 'icon' => 'pos', 'route' => 'pos.index', 'active' => request()->routeIs('pos.*'), 'color' => 'blue'],
+        ['label' => 'Sales', 'icon' => 'receipt', 'route' => 'sales.index', 'active' => request()->routeIs('sales.index'), 'color' => 'green'],
+
         ['label' => 'Sales Summary', 'icon' => 'chart', 'route' => 'sales-summary.index', 'active' => request()->routeIs('sales-summary.*'), 'color' => 'blue'],
         ['label' => 'Suppliers', 'icon' => 'truck', 'route' => 'suppliers.index', 'active' => request()->routeIs('suppliers.*'), 'color' => 'yellow'],
         ['label' => 'Categories', 'icon' => 'category', 'route' => 'categories.index', 'active' => request()->routeIs('categories.*'), 'color' => 'red'],
-        ['label' => 'POS', 'icon' => 'pos', 'route' => 'sales.index', 'active' => request()->routeIs('sales.*'), 'color' => 'blue'],
     ];
 
-        $managementItems = [
-            ['label' => 'System Users', 'icon' => 'users', 'route' => 'users.index', 'active' => request()->routeIs('users.*')],
-            ['label' => 'Customers', 'icon' => 'customers', 'route' => 'customers.index', 'active' => request()->routeIs('customers.*')],
-            ['label' => 'Settings', 'icon' => 'settings', 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
-        ];
+    $managementItems = [
+        ['label' => 'System Users', 'icon' => 'users', 'route' => 'users.index', 'active' => request()->routeIs('users.*')],
+        ['label' => 'Customers', 'icon' => 'customers', 'route' => 'customers.index', 'active' => request()->routeIs('customers.*')],
+        ['label' => 'Settings', 'icon' => 'settings', 'route' => 'settings.index', 'active' => request()->routeIs('settings.*')],
+    ];
 
     $iconColors = [
         'blue' => 'text-[#7b9fd4]',
@@ -65,6 +68,7 @@
                         : 'font-medium text-[#75808c] hover:bg-[#f2f5f8] hover:text-[#566372]' }}">
 
                     <span class="{{ $item['active'] ? 'text-[#7898cc]' : $iconColors[$item['color']] }} transition-colors">
+
                         @switch($item['icon'])
 
                             @case('home')
@@ -106,6 +110,13 @@
                                 </svg>
                                 @break
 
+                            @case('pos')
+                                <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h3m4 0h3M7 16h10"/>
+                                </svg>
+                                @break
+
                             @case('receipt')
                                 <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/>
@@ -130,12 +141,6 @@
                             @case('category')
                                 <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>
-                                </svg>
-                                @break
-                            @case('pos')
-                                <svg class="h-[19px] w-[19px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <rect x="3" y="4" width="18" height="16" rx="2"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h3m4 0h3M7 16h10"/>
                                 </svg>
                                 @break
 
@@ -166,7 +171,6 @@
                         : 'font-medium text-[#75808c] hover:bg-[#f2f5f8] hover:text-[#566372]' }}">
 
                     @if ($item['icon'] === 'users')
-                        {{-- System Users icon --}}
                         <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#81ad91]' }}"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -174,7 +178,6 @@
                         </svg>
 
                     @elseif ($item['icon'] === 'customers')
-                        {{-- Customers icon --}}
                         <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#7b9fd4]' }}"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <circle cx="9" cy="8" r="3.5"/>
@@ -183,7 +186,6 @@
                         </svg>
 
                     @else
-                        {{-- Settings icon --}}
                         <svg class="h-[19px] w-[19px] shrink-0 {{ $item['active'] ? 'text-[#7898cc]' : 'text-[#c5a85f]' }}"
                             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <circle cx="12" cy="12" r="3"/>
